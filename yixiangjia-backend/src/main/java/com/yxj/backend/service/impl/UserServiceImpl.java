@@ -29,6 +29,12 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         if (user == null) {
             throw new RuntimeException("账号或密码错误");
         }
+
+        // 3. 拦截待审核的商家 (状态为 0)
+        if (user.getStatus() != null && user.getStatus() == 0) {
+            throw new RuntimeException("您的商家资质正在审核中，请耐心等待");
+        }
+
         return user;
     }
 
@@ -50,6 +56,15 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         user.setRole(registerDTO.getRole() != null ? registerDTO.getRole() : 0);
         user.setCreateTime(new Date());
 
+        // 3. 设置审核状态和资质图片
+        if (user.getRole() == 1) {
+            user.setStatus(0); // 商家默认状态为 0 (待审核)
+            user.setLicenseUrl(registerDTO.getLicenseUrl());
+        } else {
+            user.setStatus(1); // 普通用户或管理员默认状态为 1 (正常)
+        }
+
+        // 4. 调用 Mybatis-Plus 插入数据
         this.save(user);
     }
 }
