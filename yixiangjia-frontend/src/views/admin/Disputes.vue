@@ -108,7 +108,8 @@ const currentEvidences = ref([])
 const fetchRefunds = async () => {
   loading.value = true
   try {
-    const params = activeTab.value === 'done' ? {} : { status: 0 }
+    // 切换到已处理时，传 status: -1
+    const params = activeTab.value === 'done' ? { status: -1 } : { status: 0 }
     const res = await axios.get('/api/admin/refunds', { params })
     if (res.data.code === 200) {
       const items = res.data.data

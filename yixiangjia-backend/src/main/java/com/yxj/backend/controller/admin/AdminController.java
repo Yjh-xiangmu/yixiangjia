@@ -137,8 +137,17 @@ public class AdminController {
     public Result<List<Map<String, Object>>> getAllRefunds(
             @RequestParam(required = false) Integer status) {
         QueryWrapper<Refund> qw = new QueryWrapper<>();
-        if (status != null) qw.eq("status", status);
-        else qw.eq("status", 0); // 默认查待处理
+
+        if (status != null) {
+            if (status == -1) {
+                // -1 代表查询已处理的（1=已通过，2=已拒绝）
+                qw.in("status", 1, 2);
+            } else {
+                qw.eq("status", status);
+            }
+        } else {
+            qw.eq("status", 0); // 默认查待处理
+        }
         qw.orderByDesc("create_time");
         List<Refund> refunds = refundMapper.selectList(qw);
 
@@ -164,5 +173,37 @@ public class AdminController {
         refund.setStatus(status);
         refundMapper.updateById(refund);
         return Result.success(status == 1 ? "已通过退款" : "已拒绝退款");
+    }
+    // ===== 用户综合管理 =====
+
+    @GetMapping("/users")
+    public Result<List<User>> getAllUsers(
+            @RequestParam(required = false) Integer role,
+            @RequestParam(required = false) String keyword) {
+        QueryWrapper<User> qw = new QueryWrapper<>();
+        if (role != null) {
+            qw.eq("role", role);
+        }
+        if (keyword != null && !keyword.trim().isEmpty()) {
+            qw.like("username", keyword);
+        }
+        qw.orderByDesc("create_time");
+        return Result.success(userService.list(qw));
+    }
+
+    // 修改用户状态（比如封禁或解封：0=待审核/被限制, 1=正常, 2=封禁）
+    @PostMapping("/users/status")
+    public Result<String> updateUserStatus(@RequestParam Integer userId, @RequestParam Integer status) {
+        User user = userService.getById(userId);
+        if (user == null) return Result.error("用户不存在");
+
+        // 防止管理员修改其他管理员的状态
+        if (user.getRole() != null && user.getRole() == 2) {
+            return Result.error("无法修改管理员账号状态");
+        }
+
+        user.setStatus(status);
+        userService.updateById(user);
+        return Result.success("状态更新成功");
     }
 }

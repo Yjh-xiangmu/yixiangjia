@@ -22,10 +22,6 @@
           <el-icon><ChatLineRound /></el-icon>
           <span>捐赠公示</span>
         </el-menu-item>
-        <el-menu-item index="/merchant/exchange">
-          <el-icon><SoldOut /></el-icon>
-          <span>积分商品发货</span>
-        </el-menu-item>
         <el-menu-item index="/merchant/notices">
           <el-icon><Bell /></el-icon>
           <span>平台公告</span>

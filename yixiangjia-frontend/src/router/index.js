@@ -35,7 +35,7 @@ const routes = [
             { path: 'products', name: 'MerchantProducts', component: () => import('../views/merchant/Products.vue') },
             { path: 'orders', name: 'MerchantOrders', component: () => import('../views/merchant/Orders.vue') },
             { path: 'donation-transparency', name: 'MerchantTransparency', component: () => import('../views/DonationTransparency.vue') },
-            { path: 'exchange', name: 'MerchantExchange', component: () => import('../views/merchant/Exchange.vue') },
+            // 【已删除】：这里去掉了积分商品发货的路由
             { path: 'notices', name: 'MerchantNotices', component: () => import('../views/user/Notices.vue') },
             { path: 'messages', name: 'MerchantMessages', component: () => import('../views/merchant/Messages.vue') }
         ]
@@ -47,12 +47,15 @@ const routes = [
         redirect: '/admin/dashboard',
         children: [
             { path: 'dashboard', name: 'AdminDashboard', component: () => import('../views/admin/Dashboard.vue') },
+            { path: 'users', name: 'AdminUsers', component: () => import('../views/admin/Users.vue') }, // 刚才加的用户管理
             { path: 'audit', name: 'AdminAudit', component: () => import('../views/admin/Audit.vue') },
             { path: 'supervision', name: 'AdminSupervision', component: () => import('../views/admin/Supervision.vue') },
             { path: 'projects', name: 'AdminProjects', component: () => import('../views/admin/Projects.vue') },
             { path: 'disputes', name: 'AdminDisputes', component: () => import('../views/admin/Disputes.vue') },
             { path: 'announcements', name: 'AdminAnnouncements', component: () => import('../views/admin/Announcements.vue') },
             { path: 'inventory', name: 'AdminInventory', component: () => import('../views/admin/Inventory.vue') },
+            // 【新增】：把积分兑换的路由移到了管理员这里
+            { path: 'exchange', name: 'AdminExchange', component: () => import('../views/admin/Exchange.vue') },
             { path: 'messages', name: 'AdminMessages', component: () => import('../views/admin/Messages.vue') }
         ]
     }

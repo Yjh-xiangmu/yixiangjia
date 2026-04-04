@@ -10,6 +10,12 @@
           <el-icon><PieChart /></el-icon>
           <span>数据可视化大屏</span>
         </el-menu-item>
+
+        <el-menu-item index="/admin/users">
+          <el-icon><User /></el-icon>
+          <span>用户管理</span>
+        </el-menu-item>
+
         <el-menu-item index="/admin/audit">
           <el-icon><Stamp /></el-icon>
           <span>资质与信息审核</span>
@@ -33,6 +39,10 @@
         <el-menu-item index="/admin/inventory">
           <el-icon><Box /></el-icon>
           <span>积分商品库存</span>
+        </el-menu-item>
+        <el-menu-item index="/admin/exchange">
+          <el-icon><SoldOut /></el-icon>
+          <span>积分兑换订单</span>
         </el-menu-item>
         <el-menu-item index="/admin/messages">
           <el-icon><ChatDotRound /></el-icon>
@@ -68,7 +78,18 @@
 
 <script setup>
 import { useRouter } from 'vue-router'
-import { PieChart, Stamp, Filter, OfficeBuilding, Warning, Bell, Box, ChatDotRound } from '@element-plus/icons-vue'
+import {
+  PieChart,
+  Stamp,
+  Filter,
+  OfficeBuilding,
+  Warning,
+  Bell,
+  Box,
+  ChatDotRound,
+  User,
+  SoldOut
+} from '@element-plus/icons-vue'
 
 const router = useRouter()
 const handleLogout = () => { router.push('/login') }
