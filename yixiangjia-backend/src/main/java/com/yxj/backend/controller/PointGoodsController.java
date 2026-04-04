@@ -27,7 +27,23 @@ public class PointGoodsController {
     private UserService userService;
 
     // ===== 用户端 =====
+    /** 用户确认收货 */
+    @PostMapping("/receive")
+    public Result<String> receive(@RequestParam Integer exchangeId) {
+        PointExchange exchange = pointExchangeMapper.selectById(exchangeId);
+        if (exchange == null) {
+            return Result.error("兑换记录不存在");
+        }
+        if (exchange.getStatus() != 1) {
+            return Result.error("当前状态无法确认收货");
+        }
 
+        // 更新状态为 2=已完成
+        exchange.setStatus(2);
+        pointExchangeMapper.updateById(exchange);
+
+        return Result.success("确认收货成功");
+    }
     /** 查询积分商品列表 */
     @GetMapping("/goods")
     public Result<List<PointGoods>> listGoods() {
@@ -92,7 +108,7 @@ public class PointGoodsController {
 
     // ===== 商家端 =====
 
-    /** 商家查询所有待处理兑换订单 */
+    /** 查询所有待处理兑换订单 */
     @GetMapping("/exchangeOrders")
     public Result<List<Map<String, Object>>> getExchangeOrders(@RequestParam(required = false) Integer status) {
         QueryWrapper<PointExchange> qw = new QueryWrapper<>();
@@ -113,7 +129,7 @@ public class PointGoodsController {
         return Result.success(result);
     }
 
-    /** 商家发货（填写物流单号） */
+    /** 发货（填写物流单号） */
     @PostMapping("/ship")
     public Result<String> ship(@RequestParam Integer exchangeId, @RequestParam(required = false) String logisticsNo) {
         PointExchange exchange = pointExchangeMapper.selectById(exchangeId);

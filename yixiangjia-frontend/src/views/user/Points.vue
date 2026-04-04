@@ -94,6 +94,19 @@
           <el-table-column label="兑换时间" width="160">
             <template #default="scope">{{ scope.row.exchange.createTime }}</template>
           </el-table-column>
+          <el-table-column label="操作" width="120" fixed="right">
+            <template #default="scope">
+              <el-button
+                  v-if="scope.row.exchange.status === 1"
+                  type="success"
+                  size="small"
+                  @click="handleReceive(scope.row.exchange.id)"
+              >
+                确认收货
+              </el-button>
+              <span v-else style="color:#ccc;font-size:12px;">无可用操作</span>
+            </template>
+          </el-table-column>
         </el-table>
         <el-empty v-if="!loadingRecords && myExchanges.length === 0" description="暂无兑换记录" style="margin-top:40px;" />
       </el-tab-pane>
@@ -199,7 +212,25 @@ const submitExchange = async () => {
     }
   } finally { exchanging.value = false }
 }
+// 添加确认收货的方法
+const handleReceive = async (exchangeId) => {
+  try {
+    const formData = new FormData()
+    formData.append('exchangeId', exchangeId)
 
+    const res = await axios.post('/api/points/receive', formData)
+
+    if (res.data.code === 200) {
+      ElMessage.success('确认收货成功')
+      // 刷新当前的兑换记录列表
+      fetchMyExchanges()
+    } else {
+      ElMessage.error(res.data.data || res.data.msg || '操作失败')
+    }
+  } catch (error) {
+    ElMessage.error('网络请求失败')
+  }
+}
 onMounted(fetchGoods)
 </script>
 
