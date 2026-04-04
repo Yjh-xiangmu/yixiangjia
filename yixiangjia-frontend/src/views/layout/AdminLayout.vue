@@ -34,6 +34,10 @@
           <el-icon><Box /></el-icon>
           <span>积分商品库存</span>
         </el-menu-item>
+        <el-menu-item index="/admin/messages">
+          <el-icon><ChatDotRound /></el-icon>
+          <span>用户消息中心</span>
+        </el-menu-item>
       </el-menu>
     </el-aside>
 
@@ -64,7 +68,7 @@
 
 <script setup>
 import { useRouter } from 'vue-router'
-import { PieChart, Stamp, Filter, OfficeBuilding, Warning, Bell, Box } from '@element-plus/icons-vue'
+import { PieChart, Stamp, Filter, OfficeBuilding, Warning, Bell, Box, ChatDotRound } from '@element-plus/icons-vue'
 
 const router = useRouter()
 const handleLogout = () => { router.push('/login') }

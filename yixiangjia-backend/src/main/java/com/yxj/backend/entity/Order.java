@@ -1,6 +1,7 @@
 package com.yxj.backend.entity;
 
 import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
@@ -23,4 +24,14 @@ public class Order {
     private String logisticsNo; // 物流单号
     private String receiverAddress; // 收货地址
     private Date createTime;    // 创建时间
+
+    // 非数据库字段，查询时附带展示
+    @TableField(exist = false)
+    private String buyerName;   // 买家用户名
+
+    @TableField(exist = false)
+    private String sellerName;  // 卖家用户名
+
+    @TableField(exist = false)
+    private String productInfo; // 商品简要信息（品类-品牌）
 }

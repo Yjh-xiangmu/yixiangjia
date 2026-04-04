@@ -4,8 +4,10 @@ import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.yxj.backend.common.Result;
 import com.yxj.backend.dto.CreateOrderDTO;
 import com.yxj.backend.entity.Order;
+import com.yxj.backend.entity.Product;
 import com.yxj.backend.entity.User;
 import com.yxj.backend.service.OrderService;
+import com.yxj.backend.service.ProductService;
 import com.yxj.backend.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -22,6 +24,9 @@ public class OrderController {
     @Autowired
     private UserService userService;
 
+    @Autowired
+    private ProductService productService;
+
     @PostMapping("/create")
     public Result<String> createOrder(@RequestBody CreateOrderDTO dto) {
         try {
@@ -32,20 +37,34 @@ public class OrderController {
         }
     }
 
-    // 查买家的订单
+    // 查买家的订单（附带卖家名和商品信息）
     @GetMapping("/myOrders")
     public Result<List<Order>> getMyOrders(@RequestParam Integer userId) {
         QueryWrapper<Order> queryWrapper = new QueryWrapper<>();
         queryWrapper.eq("buyer_id", userId).orderByDesc("create_time");
-        return Result.success(orderService.list(queryWrapper));
+        List<Order> orders = orderService.list(queryWrapper);
+        for (Order order : orders) {
+            User seller = userService.getById(order.getSellerId());
+            order.setSellerName(seller != null ? seller.getUsername() : "未知卖家");
+            Product product = productService.getById(order.getProductId());
+            if (product != null) order.setProductInfo(product.getCategory() + " - " + product.getBrand());
+        }
+        return Result.success(orders);
     }
 
-    // 查卖家/发布者的订单
+    // 查卖家/发布者的订单（附带买家名和商品信息）
     @GetMapping("/mySales")
     public Result<List<Order>> getMySales(@RequestParam Integer userId) {
         QueryWrapper<Order> queryWrapper = new QueryWrapper<>();
         queryWrapper.eq("seller_id", userId).orderByDesc("create_time");
-        return Result.success(orderService.list(queryWrapper));
+        List<Order> orders = orderService.list(queryWrapper);
+        for (Order order : orders) {
+            User buyer = userService.getById(order.getBuyerId());
+            order.setBuyerName(buyer != null ? buyer.getUsername() : "未知买家");
+            Product product = productService.getById(order.getProductId());
+            if (product != null) order.setProductInfo(product.getCategory() + " - " + product.getBrand());
+        }
+        return Result.success(orders);
     }
 
     // 卖家/捐赠者确认订单（status: 0 → 1），用于捐赠单被认领后确认发货意愿

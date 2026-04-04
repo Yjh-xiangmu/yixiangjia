@@ -44,6 +44,9 @@
               </el-icon>
               {{ isFavorite ? '已收藏' : '收藏' }}
             </el-button>
+            <el-button size="large" type="info" plain @click="contactSeller" v-if="seller && seller.id !== currentUser.id">
+              咨询卖家
+            </el-button>
           </div>
 
           <!-- 公益捐赠操作（仅供查看，去向由管理员处理） -->
@@ -58,12 +61,17 @@
               :title="'此捐赠物品已处理' + (product.destination ? '，去向：' + product.destination : '')"
               type="success" :closable="false" show-icon
             />
-            <el-button size="large" style="margin-top:12px;" @click="toggleFavorite">
-              <el-icon :color="isFavorite ? '#f56c6c' : ''">
-                <StarFilled v-if="isFavorite" /><Star v-else />
-              </el-icon>
-              {{ isFavorite ? '已收藏' : '收藏' }}
-            </el-button>
+            <div style="margin-top:12px;display:flex;gap:12px;">
+              <el-button size="large" @click="toggleFavorite">
+                <el-icon :color="isFavorite ? '#f56c6c' : ''">
+                  <StarFilled v-if="isFavorite" /><Star v-else />
+                </el-icon>
+                {{ isFavorite ? '已收藏' : '收藏' }}
+              </el-button>
+              <el-button size="large" type="info" plain @click="contactSeller" v-if="seller && seller.id !== currentUser.id">
+                咨询发布者
+              </el-button>
+            </div>
           </div>
         </el-col>
       </el-row>
@@ -161,6 +169,20 @@ const directBuy = () => {
   if (!currentUser.id) return ElMessage.warning('请先登录')
   if (product.value.userId === currentUser.id) return ElMessage.warning('不能购买自己发布的闲置哦')
   buyDialogVisible.value = true
+}
+
+const contactSeller = async () => {
+  if (!currentUser.id) return ElMessage.warning('请先登录')
+  // 发送一条咨询初始消息，然后跳转到消息页
+  await axios.post('/api/message/send', {
+    senderId: currentUser.id,
+    receiverId: seller.value.id,
+    productId: product.value.id,
+    content: `您好，我想咨询一下您发布的「${product.value.category} - ${product.value.brand}」`,
+    msgType: 0
+  })
+  ElMessage.success('咨询消息已发送，请前往消息中心查看回复')
+  router.push('/user/messages')
 }
 
 const submitDirectOrder = async () => {

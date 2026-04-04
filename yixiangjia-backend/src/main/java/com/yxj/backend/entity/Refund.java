@@ -15,5 +15,6 @@ public class Refund {
     private Integer buyerId;
     private String reason;
     private Integer status; // 0=待处理, 1=已通过, 2=已拒绝
+    private String evidenceUrl; // 退款凭证图片URL
     private Date createTime;
 }

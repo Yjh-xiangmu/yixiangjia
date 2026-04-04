@@ -6,19 +6,25 @@
           <span>个人信息管理</span>
         </div>
       </template>
-      <el-form label-width="100px" style="max-width: 500px; margin-top: 20px;" v-loading="saving">
+      <el-form label-width="100px" style="max-width: 520px; margin-top: 20px;" v-loading="saving">
         <el-form-item label="账号">
-          <el-input v-model="userInfo.username" disabled></el-input>
+          <el-input v-model="userInfo.username" disabled />
         </el-form-item>
-        <el-form-item label="收货地址">
-          <el-input v-model="userInfo.address" type="textarea" placeholder="请输入默认收货地址（下单时自动填入）"></el-input>
+        <el-form-item label="真实姓名">
+          <el-input v-model="userInfo.realName" placeholder="请输入真实姓名（用于物流和纠纷处理）" />
+        </el-form-item>
+        <el-form-item label="联系手机">
+          <el-input v-model="userInfo.phone" placeholder="请输入手机号码" maxlength="11" />
+        </el-form-item>
+        <el-form-item label="默认收货">
+          <el-input v-model="userInfo.address" type="textarea" :rows="2" placeholder="请输入默认收货地址（下单时自动填入）" />
         </el-form-item>
         <el-form-item label="捐赠偏好">
-          <el-input v-model="userInfo.donationPreference" placeholder="例如：仅捐赠儿童衣物"></el-input>
+          <el-input v-model="userInfo.donationPreference" placeholder="例如：仅捐赠儿童衣物" />
         </el-form-item>
         <el-form-item label="当前积分">
           <el-tag type="success" size="large">{{ userInfo.points || 0 }} 分</el-tag>
-          <span style="margin-left: 10px; color: #999; font-size: 12px;">参与交易或捐赠可获取积分</span>
+          <el-button link type="primary" size="small" style="margin-left:10px;" @click="$router.push('/user/points')">去兑换</el-button>
         </el-form-item>
         <el-form-item>
           <el-button type="primary" @click="saveProfile" :loading="saving">保存修改</el-button>
@@ -48,6 +54,8 @@ const saveProfile = async () => {
     // 真实调用后端更新接口
     const res = await axios.post('/api/user/update', {
       id: userInfo.value.id,
+      realName: userInfo.value.realName,
+      phone: userInfo.value.phone,
       address: userInfo.value.address,
       donationPreference: userInfo.value.donationPreference
     })

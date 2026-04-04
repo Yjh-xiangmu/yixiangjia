@@ -20,7 +20,9 @@ const routes = [
             { path: 'orders', name: 'UserOrders', component: () => import('../views/user/Orders.vue') },
             { path: 'profile', name: 'UserProfile', component: () => import('../views/user/Profile.vue') },
             { path: 'donation-transparency', name: 'DonationTransparency', component: () => import('../views/DonationTransparency.vue') },
-            { path: 'points', name: 'UserPoints', component: DummyComponent }
+            { path: 'points', name: 'UserPoints', component: () => import('../views/user/Points.vue') },
+            { path: 'messages', name: 'UserMessages', component: () => import('../views/user/Messages.vue') },
+            { path: 'notices', name: 'UserNotices', component: () => import('../views/user/Notices.vue') }
         ]
     },
 
@@ -33,8 +35,9 @@ const routes = [
             { path: 'products', name: 'MerchantProducts', component: () => import('../views/merchant/Products.vue') },
             { path: 'orders', name: 'MerchantOrders', component: () => import('../views/merchant/Orders.vue') },
             { path: 'donation-transparency', name: 'MerchantTransparency', component: () => import('../views/DonationTransparency.vue') },
-            { path: 'exchange', name: 'MerchantExchange', component: DummyComponent },
-            { path: 'messages', name: 'MerchantMessages', component: DummyComponent }
+            { path: 'exchange', name: 'MerchantExchange', component: () => import('../views/merchant/Exchange.vue') },
+            { path: 'notices', name: 'MerchantNotices', component: () => import('../views/user/Notices.vue') },
+            { path: 'messages', name: 'MerchantMessages', component: () => import('../views/merchant/Messages.vue') }
         ]
     },
 
@@ -48,8 +51,9 @@ const routes = [
             { path: 'supervision', name: 'AdminSupervision', component: () => import('../views/admin/Supervision.vue') },
             { path: 'projects', name: 'AdminProjects', component: () => import('../views/admin/Projects.vue') },
             { path: 'disputes', name: 'AdminDisputes', component: () => import('../views/admin/Disputes.vue') },
-            { path: 'announcements', name: 'AdminAnnouncements', component: DummyComponent },
-            { path: 'inventory', name: 'AdminInventory', component: DummyComponent }
+            { path: 'announcements', name: 'AdminAnnouncements', component: () => import('../views/admin/Announcements.vue') },
+            { path: 'inventory', name: 'AdminInventory', component: () => import('../views/admin/Inventory.vue') },
+            { path: 'messages', name: 'AdminMessages', component: () => import('../views/admin/Messages.vue') }
         ]
     }
 ]

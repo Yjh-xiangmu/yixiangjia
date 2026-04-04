@@ -1,5 +1,16 @@
 <template>
   <div class="home-container">
+    <!-- 公告横幅 -->
+    <div v-if="latestNotices.length > 0" class="notice-bar" @click="router.push('/user/notices')">
+      <el-icon style="color:#f59e0b;flex-shrink:0;"><Bell /></el-icon>
+      <el-carousel height="22px" direction="vertical" :autoplay="true" :interval="4000" indicator-position="none" arrow="never" style="flex:1;overflow:hidden;">
+        <el-carousel-item v-for="n in latestNotices" :key="n.id">
+          <span class="notice-text">【{{ tagLabel(n.type) }}】{{ n.title }}：{{ n.content?.slice(0, 40) }}{{ n.content?.length > 40 ? '...' : '' }}</span>
+        </el-carousel-item>
+      </el-carousel>
+      <span style="color:#94a3b8;font-size:12px;flex-shrink:0;">查看全部 →</span>
+    </div>
+
     <el-card class="filter-card" shadow="never">
       <el-form :inline="true" :model="queryParams" class="filter-form">
         <el-form-item label="交易类型">
@@ -71,11 +82,14 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { ElMessage } from 'element-plus'
+import { Bell } from '@element-plus/icons-vue'
 import axios from 'axios'
-import { useRouter } from 'vue-router' // 引入 useRouter
-const router = useRouter() // 初始化 router
+import { useRouter } from 'vue-router'
+
+const router = useRouter()
 const loading = ref(false)
 const productList = ref([])
+const latestNotices = ref([])
 
 const queryParams = ref({
   publishType: null,
@@ -104,18 +118,36 @@ const viewDetail = (item) => {
   router.push(`/user/product/${item.id}`)
 }
 
+const tagLabel = (type) => {
+  if (type === 0) return '规则'
+  if (type === 1) return '公益'
+  return '物流'
+}
+
+const fetchNotices = async () => {
+  try {
+    const res = await axios.get('/api/notice/list')
+    if (res.data.code === 200) latestNotices.value = res.data.data.slice(0, 5)
+  } catch {}
+}
+
 onMounted(() => {
   fetchProducts()
+  fetchNotices()
 })
 </script>
 
 <style scoped>
-.home-container {
-  width: 100%;
+.home-container { width: 100%; }
+.notice-bar {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 16px; margin-bottom: 14px;
+  background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px;
+  cursor: pointer; transition: background 0.2s;
 }
-.filter-card {
-  margin-bottom: 20px;
-}
+.notice-bar:hover { background: #fef3c7; }
+.notice-text { font-size: 13px; color: #92400e; line-height: 22px; }
+.filter-card { margin-bottom: 20px; }
 .filter-form {
   display: flex;
   flex-wrap: wrap;

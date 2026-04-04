@@ -1,10 +1,22 @@
 <template>
   <div class="orders-container">
     <el-table :data="orderList" style="width: 100%" v-loading="loading">
-      <el-table-column prop="orderNo" label="订单号" width="220" />
-      <el-table-column prop="totalAmount" label="金额(元)" width="100">
+      <el-table-column prop="orderNo" label="订单号" width="210" />
+      <el-table-column label="买家" width="100">
         <template #default="scope">
-          <span style="color:#f56c6c;font-weight:bold;">￥{{ scope.row.totalAmount }}</span>
+          <span style="font-weight:500;font-size:13px;">{{ scope.row.buyerName || '-' }}</span>
+        </template>
+      </el-table-column>
+      <el-table-column label="商品" width="140" show-overflow-tooltip>
+        <template #default="scope">
+          <span style="font-size:13px;color:#475569;">{{ scope.row.productInfo || '-' }}</span>
+        </template>
+      </el-table-column>
+      <el-table-column label="金额(元)" width="90">
+        <template #default="scope">
+          <span style="color:#f56c6c;font-weight:bold;">
+            {{ scope.row.orderType === 1 ? '捐赠' : ('￥' + scope.row.totalAmount) }}
+          </span>
         </template>
       </el-table-column>
       <el-table-column prop="receiverAddress" label="买家收货地址" show-overflow-tooltip />

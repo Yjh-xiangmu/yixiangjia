@@ -26,6 +26,10 @@
           <el-icon><SoldOut /></el-icon>
           <span>积分商品发货</span>
         </el-menu-item>
+        <el-menu-item index="/merchant/notices">
+          <el-icon><Bell /></el-icon>
+          <span>平台公告</span>
+        </el-menu-item>
         <el-menu-item index="/merchant/messages">
           <el-icon><ChatDotRound /></el-icon>
           <span>消息中心</span>
@@ -61,7 +65,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { DataLine, Goods, Tickets, SoldOut, ChatDotRound, ChatLineRound } from '@element-plus/icons-vue'
+import { DataLine, Goods, Tickets, SoldOut, ChatDotRound, ChatLineRound, Bell } from '@element-plus/icons-vue'
 
 const router = useRouter()
 const currentUser = ref({})
