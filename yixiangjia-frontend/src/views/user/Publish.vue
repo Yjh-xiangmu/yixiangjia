@@ -71,12 +71,24 @@
 </template>
 
 <script setup>
-import { reactive, ref } from 'vue'
+import { reactive, ref, onMounted } from 'vue' // 加上 onMounted
 import { Plus } from '@element-plus/icons-vue'
 import { ElMessage } from 'element-plus'
 import axios from 'axios'
 
 const loading = ref(false)
+
+// 动态获取当前登录用户的信息
+const getUserInfo = () => {
+  const userStr = localStorage.getItem('user')
+  if (userStr) {
+    return JSON.parse(userStr)
+  }
+  return { id: '' } // 防止报错
+}
+
+const currentUser = getUserInfo()
+
 const form = reactive({
   publishType: 0,
   imageUrl: '',
@@ -86,7 +98,7 @@ const form = reactive({
   price: 0,
   destination: '',
   description: '',
-  userId: 1 // 模拟数据。完善全局状态后，需替换为当前登录用户的真实ID
+  userId: currentUser.id // 这里换成真实的当前登录用户ID
 })
 
 const handleUploadSuccess = (res) => {

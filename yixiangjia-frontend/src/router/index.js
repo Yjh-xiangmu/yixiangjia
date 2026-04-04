@@ -16,9 +16,12 @@ const routes = [
             { path: 'home', name: 'UserHome', component: () => import('../views/user/Home.vue') },
             { path: 'publish', name: 'UserPublish', component: () => import('../views/user/Publish.vue') },
             { path: 'cart', name: 'UserCart', component: () => import('../views/user/Cart.vue') },
-            // 增加商品详情页路由
             { path: 'product/:id', name: 'ProductDetail', component: () => import('../views/user/ProductDetail.vue') },
-            { path: 'orders', name: 'UserOrders', component: DummyComponent },
+
+            // 【修改点】：接入真实的订单页面和个人信息页面
+            { path: 'orders', name: 'UserOrders', component: () => import('../views/user/Orders.vue') },
+            { path: 'profile', name: 'UserProfile', component: () => import('../views/user/Profile.vue') },
+
             { path: 'points', name: 'UserPoints', component: DummyComponent }
         ]
     },

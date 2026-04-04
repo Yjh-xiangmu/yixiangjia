@@ -56,7 +56,6 @@
 <script setup>
 import { ref, reactive } from 'vue'
 import { ElMessage } from 'element-plus'
-import { User, Lock, Key } from '@element-plus/icons-vue'
 import axios from 'axios'
 import { useRouter } from 'vue-router'
 
@@ -88,15 +87,20 @@ const handleLogin = async () => {
     const res = await axios.post('/api/auth/login', loginForm)
     if (res.data.code === 200) {
       ElMessage.success('登录成功')
-      const userRole = res.data.data.role
-      // 根据角色跳转到不同的后台页面
-      if (userRole === 0) {
-        router.push('/user/home')
-      } else if (userRole === 1) {
-        router.push('/merchant/dashboard')
-      } else if (userRole === 2) {
-        router.push('/admin/dashboard')
+
+      // 【核心修复点】：必须把后端返回的用户信息存进本地缓存，否则后面的页面都不认识你！
+      const user = res.data.data
+      localStorage.setItem('user', JSON.stringify(user))
+
+      // 根据不同的角色，自动跳转到对应的界面
+      if (user.role === 0) {
+        router.push('/user/home')       // 普通用户去首页
+      } else if (user.role === 1) {
+        router.push('/merchant/dashboard') // 商家去商家后台
+      } else if (user.role === 2) {
+        router.push('/admin/dashboard')    // 管理员去管理后台
       }
+
     } else {
       ElMessage.error(res.data.msg)
       refreshCaptcha() // 密码或验证码错误自动刷新验证码
@@ -108,7 +112,7 @@ const handleLogin = async () => {
 
 // 跳转注册页
 const goToRegister = () => {
-  router.push('/register')
+  ElMessage.info('注册页面稍后写')
 }
 </script>
 

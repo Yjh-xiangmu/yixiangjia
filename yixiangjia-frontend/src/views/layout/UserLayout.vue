@@ -35,11 +35,19 @@
           <span class="greeting">欢迎来到衣享家平台</span>
         </div>
         <div class="header-right" style="display: flex; align-items: center;">
-          <span class="user-dropdown" style="margin-right: 15px;">
-            <el-avatar size="small" src="https://cube.elemecdn.com/3/7c/3ea6beec64369c2642b92c6726f1epng.png" />
-            <span class="username">普通用户</span>
-          </span>
-          <el-button type="danger" plain size="small" @click="handleLogout">退出</el-button>
+          <el-dropdown trigger="click" @command="handleCommand">
+            <span class="user-dropdown" style="margin-right: 15px; outline: none;">
+              <el-avatar size="small" src="https://cube.elemecdn.com/3/7c/3ea6beec64369c2642b92c6726f1epng.png" />
+              <span class="username">{{ currentUser.username || '普通用户' }}</span>
+              <el-icon style="margin-left: 5px;"><ArrowDown /></el-icon>
+            </span>
+            <template #dropdown>
+              <el-dropdown-menu>
+                <el-dropdown-item command="profile">个人信息</el-dropdown-item>
+                <el-dropdown-item command="logout" divided>退出登录</el-dropdown-item>
+              </el-dropdown-menu>
+            </template>
+          </el-dropdown>
         </div>
       </el-header>
 
@@ -55,11 +63,27 @@
 </template>
 
 <script setup>
+import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { House, Edit, ShoppingCart, Van, Present } from '@element-plus/icons-vue'
+import { House, Edit, ShoppingCart, Van, Present, ArrowDown } from '@element-plus/icons-vue'
 
 const router = useRouter()
-const handleLogout = () => { router.push('/login') }
+const currentUser = ref({})
+
+onMounted(() => {
+  // 从本地缓存获取当前登录用户信息
+  currentUser.value = JSON.parse(localStorage.getItem('user') || '{}')
+})
+
+// 处理右上角菜单点击
+const handleCommand = (command) => {
+  if (command === 'logout') {
+    localStorage.removeItem('user') // 清除登录态
+    router.push('/login')
+  } else if (command === 'profile') {
+    router.push('/user/profile') // 跳往个人信息页
+  }
+}
 </script>
 
 <style scoped>

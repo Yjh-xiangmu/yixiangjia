@@ -62,4 +62,13 @@ public class ProductController {
         }
         return Result.success(product);
     }
+    // 在原有的类里面加上这个方法
+    @GetMapping("/{id}")
+    public Result<Product> getById(@PathVariable Integer id) {
+        Product product = productService.getById(id);
+        if (product != null) {
+            return Result.success(product);
+        }
+        return Result.error("商品不存在");
+    }
 }
