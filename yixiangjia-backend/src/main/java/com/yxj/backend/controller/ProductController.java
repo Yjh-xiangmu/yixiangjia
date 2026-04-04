@@ -49,11 +49,31 @@ public class ProductController {
         }
 
         queryWrapper.orderByDesc("create_time");
-        List<Product> list = productService.list(queryWrapper);
-        return Result.success(list);
+        return Result.success(productService.list(queryWrapper));
     }
 
-    // 新增：根据ID获取商品详细信息
+    // 查询某个用户自己发布的所有商品（商家/用户管理自己的商品用）
+    @GetMapping("/myList")
+    public Result<List<Product>> getMyProducts(@RequestParam Integer userId) {
+        QueryWrapper<Product> qw = new QueryWrapper<>();
+        qw.eq("user_id", userId).orderByDesc("create_time");
+        return Result.success(productService.list(qw));
+    }
+
+    // 下架商品（仅状态为0-在售时允许操作）
+    @DeleteMapping("/{id}")
+    public Result<String> removeProduct(@PathVariable Integer id) {
+        Product product = productService.getById(id);
+        if (product == null) {
+            return Result.error("商品不存在");
+        }
+        if (product.getStatus() != 0) {
+            return Result.error("该商品已被购买或已下架，无法操作");
+        }
+        productService.removeById(id);
+        return Result.success("下架成功");
+    }
+
     @GetMapping("/detail/{id}")
     public Result<Product> getProductDetail(@PathVariable Integer id) {
         Product product = productService.getById(id);
@@ -62,7 +82,7 @@ public class ProductController {
         }
         return Result.success(product);
     }
-    // 在原有的类里面加上这个方法
+
     @GetMapping("/{id}")
     public Result<Product> getById(@PathVariable Integer id) {
         Product product = productService.getById(id);

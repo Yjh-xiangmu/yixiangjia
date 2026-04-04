@@ -14,13 +14,13 @@
           <el-icon><Goods /></el-icon>
           <span>商品管理</span>
         </el-menu-item>
-        <el-menu-item index="/merchant/donations">
-          <el-icon><Pointer /></el-icon>
-          <span>捐赠接收大厅</span>
-        </el-menu-item>
         <el-menu-item index="/merchant/orders">
           <el-icon><Tickets /></el-icon>
           <span>订单与物流处理</span>
+        </el-menu-item>
+        <el-menu-item index="/merchant/donation-transparency">
+          <el-icon><ChatLineRound /></el-icon>
+          <span>捐赠公示</span>
         </el-menu-item>
         <el-menu-item index="/merchant/exchange">
           <el-icon><SoldOut /></el-icon>
@@ -41,7 +41,7 @@
         <div class="header-right" style="display: flex; align-items: center;">
           <span class="user-dropdown" style="margin-right: 15px;">
             <el-avatar size="small" src="https://cube.elemecdn.com/0/88/03b0d39583f48206768a7534e55bcpng.png" />
-            <span class="username">入驻商家</span>
+            <span class="username">{{ currentUser.username || '入驻商家' }}</span>
           </span>
           <el-button type="danger" plain size="small" @click="handleLogout">退出</el-button>
         </div>
@@ -59,11 +59,21 @@
 </template>
 
 <script setup>
+import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { DataLine, Goods, Pointer, Tickets, SoldOut, ChatDotRound } from '@element-plus/icons-vue'
+import { DataLine, Goods, Tickets, SoldOut, ChatDotRound, ChatLineRound } from '@element-plus/icons-vue'
 
 const router = useRouter()
-const handleLogout = () => { router.push('/login') }
+const currentUser = ref({})
+
+onMounted(() => {
+  currentUser.value = JSON.parse(localStorage.getItem('user') || '{}')
+})
+
+const handleLogout = () => {
+  localStorage.removeItem('user')
+  router.push('/login')
+}
 </script>
 
 <style scoped>

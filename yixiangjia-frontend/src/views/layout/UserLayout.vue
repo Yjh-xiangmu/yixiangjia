@@ -22,6 +22,10 @@
           <el-icon><Van /></el-icon>
           <span>订单与物流跟踪</span>
         </el-menu-item>
+        <el-menu-item index="/user/donation-transparency">
+          <el-icon><ChatLineRound /></el-icon>
+          <span>捐赠公示</span>
+        </el-menu-item>
         <el-menu-item index="/user/points">
           <el-icon><Present /></el-icon>
           <span>积分商城</span>
@@ -65,7 +69,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { House, Edit, ShoppingCart, Van, Present, ArrowDown } from '@element-plus/icons-vue'
+import { House, Edit, ShoppingCart, Van, Present, ArrowDown, ChatLineRound } from '@element-plus/icons-vue'
 
 const router = useRouter()
 const currentUser = ref({})

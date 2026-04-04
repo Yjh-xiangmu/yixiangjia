@@ -13,6 +13,17 @@ public class UserController {
     @Autowired
     private UserService userService;
 
+    // 查询用户信息（用于收货后刷新积分等）
+    @GetMapping("/info")
+    public Result<User> getUserInfo(@RequestParam Integer id) {
+        User user = userService.getById(id);
+        if (user != null) {
+            user.setPassword(null); // 不返回密码
+            return Result.success(user);
+        }
+        return Result.error("用户不存在");
+    }
+
     // 真实更新用户个人信息（地址、偏好等）
     @PostMapping("/update")
     public Result<User> updateUserInfo(@RequestBody User user) {

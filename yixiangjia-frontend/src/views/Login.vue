@@ -111,8 +111,9 @@ const handleLogin = async () => {
 }
 
 // 跳转注册页
+// 跳转注册页
 const goToRegister = () => {
-  ElMessage.info('注册页面稍后写')
+  router.push('/register')
 }
 </script>
 
